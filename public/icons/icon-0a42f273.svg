@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="56" height="12" viewBox="0 0 56 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Dots" clip-path="url(#clip0_0_29)">
+<circle id="Dot 1" cx="6" cy="6" r="6" fill="#F59E0B"/>
+<circle id="Dot 2" cx="28" cy="6" r="6" fill="#E8D3B0"/>
+<circle id="Dot 3" cx="50" cy="6" r="6" fill="#E8D3B0"/>
+</g>
+<defs>
+<clipPath id="clip0_0_29">
+<rect width="56" height="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

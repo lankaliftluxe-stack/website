@@ -1,0 +1,112 @@
+/* LankaLiftLuxe design tokens, from the Figma "Design System" file (Colors, Spacing & Effects).
+   `@theme static` emits every variable and also generates the matching Tailwind utilities. */
+@theme static {
+  /* Primitives: brand palette */
+  --color-brand-tropical-green: #0a7c6e;
+  --color-brand-turquoise: #00a896;
+  --color-brand-ocean-blue: #00b4d8;
+  --color-brand-sunshine-yellow: #f59e0b;
+  --color-brand-coral-orange: #f59e0b;
+  --color-brand-tropical-coral: #f94144;
+  --color-brand-sandy-beige: #f7e7ce;
+  --color-brand-cream-white: #fafafa;
+
+  /* Primitives: neutrals and derived shades (not in the original palette; Figma notes ask to confirm) */
+  --color-neutral-white: #ffffff;
+  --color-neutral-ink: #0a2e29;
+  --color-neutral-ink-muted: #4a6b66;
+  --color-neutral-mist: #9aa9a3;
+  --color-derived-green-dark: #075d52;
+  --color-derived-yellow-dark: #d98a06;
+  --color-derived-sand-dark: #e8d3b0;
+
+  /* Semantic: components bind only to these */
+  --color-bg-page: var(--color-brand-cream-white);
+  --color-bg-surface: var(--color-neutral-white);
+  --color-bg-muted: var(--color-brand-sandy-beige);
+  --color-bg-brand: var(--color-brand-tropical-green);
+  --color-bg-accent: var(--color-brand-turquoise);
+  --color-bg-info: var(--color-brand-ocean-blue);
+  --color-bg-dark: var(--color-neutral-ink);
+
+  --color-text-primary: var(--color-neutral-ink);
+  --color-text-secondary: var(--color-neutral-ink-muted);
+  --color-text-disabled: var(--color-neutral-mist);
+  --color-text-on-brand: var(--color-brand-cream-white);
+  --color-text-on-accent: var(--color-neutral-ink);
+  --color-text-brand: var(--color-brand-tropical-green);
+  --color-text-highlight: var(--color-brand-coral-orange);
+  --color-text-error: var(--color-brand-tropical-coral);
+
+  --color-border-default: var(--color-derived-sand-dark);
+  --color-border-brand: var(--color-brand-tropical-green);
+  --color-border-focus: var(--color-brand-ocean-blue);
+  --color-border-error: var(--color-brand-tropical-coral);
+
+  --color-action-primary: var(--color-brand-tropical-green);
+  --color-action-primary-hover: var(--color-derived-green-dark);
+  --color-action-accent: var(--color-brand-sunshine-yellow);
+  --color-action-accent-hover: var(--color-derived-yellow-dark);
+  --color-action-disabled: var(--color-derived-sand-dark);
+
+  --color-feedback-success: var(--color-brand-tropical-green);
+  --color-feedback-warning: var(--color-brand-sunshine-yellow);
+  --color-feedback-error: var(--color-brand-tropical-coral);
+  --color-feedback-info: var(--color-brand-ocean-blue);
+  --color-highlight-coral: var(--color-brand-coral-orange);
+
+  /* Gradients (Figma paint styles); use as bg-tropical-sea, bg-sunset, bg-sand */
+  --background-image-tropical-sea: linear-gradient(to right, #0a7c6e, #00a896, #00b4d8);
+  --background-image-sunset: linear-gradient(to right, #f59e0b, #ff6b35, #f94144);
+  --background-image-sand: linear-gradient(to right, #f7e7ce, #fafafa);
+
+  /* Spacing, 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Corner radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* Shadows, tinted with green (#087F5B) */
+  --shadow-button: 0 4px 12px rgb(8 127 91 / 0.25);
+  --shadow-card: 0 8px 24px rgb(8 127 91 / 0.14);
+  --shadow-elevated: 0 16px 40px rgb(8 127 91 / 0.2);
+
+  /* Fonts: the variables are set by next/font in layout.tsx */
+  --font-heading: var(--font-poppins), system-ui, sans-serif;
+  --font-body: var(--font-quicksand), system-ui, sans-serif;
+  --font-script: var(--font-dancing-script), cursive;
+}
+
+:root {
+  /* Layout, from the Figma guidance: 1280 content in a 1440 frame */
+  --container-max: 1280px;
+  --gutter: var(--space-6);
+  --section-y: var(--space-9);
+  --tap-target: 44px;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --gutter: var(--space-5);
+    --section-y: var(--space-8);
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --gutter: var(--space-4);
+    --section-y: var(--space-7);
+  }
+}
