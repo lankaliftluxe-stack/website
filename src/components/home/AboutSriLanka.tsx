@@ -10,7 +10,7 @@ const rows = [
 
 export default function AboutSriLanka() {
   return (
-    <Section next="brand" wave="swell" frond="right" className="gap-18">
+    <Section sprigs next="brand" wave="swell" frond="right" className="gap-18">
       <SectionHeading eyebrow="The island" title={<>Why travel <ScriptWord>to</ScriptWord> Sri Lanka</>} />
       {rows.map((r, i) => (
         <div key={r.title} className="w-full">

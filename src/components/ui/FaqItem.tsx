@@ -1,14 +1,15 @@
 import Card from "./Card";
 import Icon from "./Icon";
 
-type Props = { question: string; answer?: string; open?: boolean; variant?: "card" | "line" };
+type Props = { question: string; answer?: string; open?: boolean; variant?: "card" | "line"; group?: string; className?: string };
 
 // Question that expands to show the answer (native <details>, no JS).
 // "card": bordered card with a plus icon (Components page). "line": divider row with an orange +/− (Home FAQ).
-export default function FaqItem({ question, answer, open, variant = "card" }: Props) {
+// Items sharing the same `group` act as an accordion: opening one closes the others (native <details name>).
+export default function FaqItem({ question, answer, open, variant = "card", group, className = "w-90 max-w-full" }: Props) {
   if (variant === "line") {
     return (
-      <details open={open} className="group w-full border-b border-border-default py-6">
+      <details name={group} open={open} className="group w-full border-b border-border-default py-6">
         <summary className="flex cursor-pointer list-none items-center gap-6 [&::-webkit-details-marker]:hidden">
           <span className="type-button-large flex-1 text-text-primary">{question}</span>
           <span aria-hidden className="type-h4 text-text-highlight">
@@ -21,8 +22,8 @@ export default function FaqItem({ question, answer, open, variant = "card" }: Pr
     );
   }
   return (
-    <Card className="w-90 max-w-full">
-      <details open={open} className="group">
+    <Card className={className}>
+      <details name={group} open={open} className="group">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
           <span className="type-body-bold flex-1">{question}</span>
           <Icon name="plus" size={22} className="group-open:rotate-45" />

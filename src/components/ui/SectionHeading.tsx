@@ -17,18 +17,19 @@ const tones = {
 type Props = {
   eyebrow?: string;
   eyebrowClass?: string; // override the eyebrow colour, e.g. "text-text-on-brand"
+  titleClass?: string; // override the title colours, e.g. "text-derived-green-dark [&_.script]:text-neutral-white"
   title: ReactNode;
   subtitle?: string;
   align?: "center" | "left";
   tone?: keyof typeof tones;
 };
 
-export default function SectionHeading({ eyebrow, eyebrowClass, title, subtitle, align = "center", tone = "light" }: Props) {
+export default function SectionHeading({ eyebrow, eyebrowClass, titleClass, title, subtitle, align = "center", tone = "light" }: Props) {
   const t = tones[tone];
   return (
     <div className={`flex flex-col gap-3 ${align === "center" ? "items-center text-center" : "items-start"}`}>
       {eyebrow && <Eyebrow color={eyebrowClass ?? (t.eyebrow || undefined)}>{eyebrow}</Eyebrow>}
-      <h2 className={`type-h2 ${t.title}`}>{title}</h2>
+      <h2 className={`type-h2 ${titleClass ?? t.title}`}>{title}</h2>
       {subtitle && <p className={`type-body-large max-w-180 ${t.sub}`}>{subtitle}</p>}
     </div>
   );

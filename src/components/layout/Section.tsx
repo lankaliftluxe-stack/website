@@ -13,7 +13,8 @@ export type Tone = keyof typeof tones;
 
 type Props = {
   tone?: Tone;
-  next?: Tone; // when set, the section ends in a wave and two leaf sprigs in the next section's colour
+  next?: Tone; // when set, the section ends in a wave in the next section's colour
+  sprigs?: boolean; // two leaf sprigs above the wave (Home page design only)
   wave?: "rolling" | "swell" | "layered";
   frond?: "left" | "right"; // faint palm frond behind the content
   id?: string;
@@ -22,7 +23,7 @@ type Props = {
 };
 
 // Page section: background tone, centred container with the standard vertical rhythm, optional decor.
-export default function Section({ tone = "page", next, wave = "rolling", frond, id, className = "", children }: Props) {
+export default function Section({ tone = "page", next, sprigs = false, wave = "rolling", frond, id, className = "", children }: Props) {
   return (
     <section id={id} className={`relative overflow-hidden ${tones[tone].bg}`}>
       {frond && (
@@ -35,8 +36,8 @@ export default function Section({ tone = "page", next, wave = "rolling", frond, 
       <div className={`container-page relative flex flex-col items-center gap-12 py-(--section-y) ${className}`}>{children}</div>
       {next && (
         <>
-          <Decor kind="sprig-left" opacity={1} color={tones[next].leaf} className="bottom-8 left-1.5 max-lg:hidden" />
-          <Decor kind="sprig-right" opacity={1} color={tones[next].leaf} className="bottom-8 right-1.5 max-lg:hidden" />
+          {sprigs && <Decor kind="sprig-left" opacity={1} color={tones[next].leaf} className="bottom-8 left-1.5 max-lg:hidden" />}
+          {sprigs && <Decor kind="sprig-right" opacity={1} color={tones[next].leaf} className="bottom-8 right-1.5 max-lg:hidden" />}
           <WaveDivider variant={wave} className={`absolute inset-x-0 bottom-0 ${tones[next].fill}`} />
         </>
       )}

@@ -21,7 +21,7 @@ export default function Faq() {
         subtitle="Can’t find your answer? Message us on WhatsApp and we’ll reply quickly."
       />
       <div className="w-full max-w-220">
-        {faqs.map((f, i) => <FaqItem key={f.question} variant="line" open={i === 0} {...f} />)}
+        {faqs.map((f, i) => <FaqItem key={f.question} variant="line" group="faq" open={i === 0} {...f} />)}
       </div>
     </Section>
   );

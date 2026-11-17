@@ -12,7 +12,7 @@ const packages = [
 
 export default function TourPackages() {
   return (
-    <Section next="brand" wave="swell" frond="right">
+    <Section sprigs next="brand" wave="swell" frond="right">
       <SectionHeading
         eyebrow="Private tour packages"
         title={<>Our most <ScriptWord>popular</ScriptWord> private tours</>}

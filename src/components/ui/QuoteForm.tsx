@@ -10,7 +10,7 @@ export default function QuoteForm({ className = "" }: { className?: string }) {
       <Select name="service" label="Service" placeholder="Airport transfer, tour, or event" options={["Airport transfer", "Private tour", "Event transport"]} />
       <InputField name="pickup" label="Pickup location" placeholder="e.g. Bandaranaike Airport (CMB)" />
       <InputField name="details" label="Date and passengers" placeholder="Select date, 2 guests" />
-      <Button variant="accent" type="submit" className="w-full">Request My Quote</Button>
+      <Button type="submit" className="w-full">Request My Quote</Button>
       <p className="type-caption text-text-secondary">Free, no obligation. Prices quoted in EUR.</p>
     </form>
   );

@@ -24,3 +24,8 @@ body {
 .section {
   padding-block: var(--section-y);
 }
+
+/* How it works: the plane flies the route (offset-path) while the road draws in behind it */
+@keyframes fly { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes draw-road { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes land { to { opacity: 0; scale: 0.6; } }

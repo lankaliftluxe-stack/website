@@ -2,6 +2,7 @@ import Image from "next/image";
 import Section from "../layout/Section";
 import SectionHeading, { ScriptWord } from "../ui/SectionHeading";
 import ReviewCard from "../ui/ReviewCard";
+import Carousel from "../ui/Carousel";
 
 // shortcut: scores and reviews are the design's placeholders; replace with real, verified feedback before launch.
 const sources = [
@@ -17,7 +18,7 @@ function Divider() {
 
 export default function Testimonials() {
   return (
-    <Section tone="brand" next="page" frond="left">
+    <Section tone="brand" sprigs next="page" frond="left">
       <SectionHeading
         tone="brand"
         eyebrowClass="text-text-on-brand"
@@ -46,20 +47,10 @@ export default function Testimonials() {
         ))}
       </div>
 
-      <div className="grid w-full gap-8 md:grid-cols-3">
-        {[1, 2, 3].map((n) => <ReviewCard key={n} {...review} className="w-full" />)}
-      </div>
-
-      {/* shortcut: static carousel controls from the design; sliding between more reviews is not built (no animation). */}
-      <div aria-hidden className="flex items-center gap-6">
-        <span className="flex size-12 items-center justify-center rounded-full bg-action-accent type-h5 text-derived-green-dark">←</span>
-        <span className="flex gap-2">
-          <span className="size-3 rounded-full bg-action-accent" />
-          <span className="size-3 rounded-full bg-derived-sand-dark" />
-          <span className="size-3 rounded-full bg-derived-sand-dark" />
-        </span>
-        <span className="flex size-12 items-center justify-center rounded-full bg-action-accent type-h5 text-derived-green-dark">→</span>
-      </div>
+      {/* shortcut: six identical placeholder reviews so the carousel has two pages; replace with real reviews. */}
+      <Carousel label="Guest reviews">
+        {Array.from({ length: 6 }, (_, i) => <ReviewCard key={i} {...review} className="w-full" />)}
+      </Carousel>
     </Section>
   );
 }

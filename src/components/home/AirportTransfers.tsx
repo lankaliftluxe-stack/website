@@ -20,7 +20,7 @@ const routes = [
 
 export default function AirportTransfers() {
   return (
-    <Section tone="brand" next="page" wave="swell" frond="left">
+    <Section tone="brand" sprigs next="page" wave="swell" frond="left">
       <SectionHeading
         tone="brand"
         eyebrowClass="text-text-on-brand"

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Button from "../ui/Button";
 import ButtonOnDark from "../ui/ButtonOnDark";
 import { ScriptWord } from "../ui/SectionHeading";
+import { site } from "@/lib/site";
 
 type Props = {
   image: string;
@@ -10,12 +11,14 @@ type Props = {
   title: string;
   accent: string; // script word after the title
   text: string;
-  primary: string;
+  primary?: string;
+  primaryHref?: string;
   secondary?: string;
+  secondaryHref?: string;
 };
 
 // 440px inner-page hero: photo, 80% green overlay, breadcrumb, title with script word, text and buttons.
-export default function PageHero({ image, page, title, accent, text, primary, secondary }: Props) {
+export default function PageHero({ image, page, title, accent, text, primary, primaryHref = "/booking", secondary, secondaryHref = site.whatsappUrl }: Props) {
   return (
     <section className="relative flex min-h-110 flex-col justify-center gap-5 overflow-clip px-5 py-12 text-neutral-white lg:px-18">
       <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
@@ -26,10 +29,10 @@ export default function PageHero({ image, page, title, accent, text, primary, se
         </p>
         <h1 className="type-h1 max-w-205">{title} <ScriptWord size="display">{accent}</ScriptWord></h1>
         <p className="type-body-large max-w-160">{text}</p>
-        <div className="flex flex-col items-start gap-3.5 sm:flex-row">
-          <Button variant="accent">{primary}</Button>
-          {secondary && <ButtonOnDark size="medium" className="h-14 !py-0">{secondary}</ButtonOnDark>}
-        </div>
+        {primary && <div className="flex flex-col items-start gap-3.5 sm:flex-row">
+          <Button variant="accent" href={primaryHref}>{primary}</Button>
+          {secondary && <ButtonOnDark size="medium" href={secondaryHref} className="h-14 py-0!">{secondary}</ButtonOnDark>}
+        </div>}
       </div>
     </section>
   );

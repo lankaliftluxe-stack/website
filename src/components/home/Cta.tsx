@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export default function Cta() {
   return (
-    <Section next="dark" wave="swell">
+    <Section sprigs next="dark" wave="swell">
       <div className="flex w-full flex-col items-center gap-8 bg-bg-brand px-6 py-12 lg:px-20 lg:py-18">
         <SectionHeading
           tone="brand"

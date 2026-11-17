@@ -13,7 +13,7 @@ const vehicles = [
 
 export default function Fleet() {
   return (
-    <Section next="brand" wave="swell" frond="right">
+    <Section sprigs next="brand" wave="swell" frond="right">
       <SectionHeading
         eyebrow="Our fleet"
         title={<>Choose the right <ScriptWord>vehicle</ScriptWord> for your journey</>}
