@@ -36,8 +36,8 @@ export default function Section({ tone = "page", next, sprigs = false, wave = "r
       <div className={`container-page relative flex flex-col items-center gap-12 py-(--section-y) ${className}`}>{children}</div>
       {next && (
         <>
-          {sprigs && <Decor kind="sprig-left" opacity={1} color={tones[next].leaf} className="bottom-8 left-1.5 max-lg:hidden" />}
-          {sprigs && <Decor kind="sprig-right" opacity={1} color={tones[next].leaf} className="bottom-8 right-1.5 max-lg:hidden" />}
+          {sprigs && <Decor kind="sprig-left" opacity={1} color={tones[next].leaf} className="leaf-sway bottom-8 left-1.5 max-lg:hidden" />}
+          {sprigs && <Decor kind="sprig-right" opacity={1} color={tones[next].leaf} className="leaf-sway bottom-8 right-1.5 [animation-delay:80ms] max-lg:hidden" />}
           <WaveDivider variant={wave} className={`absolute inset-x-0 bottom-0 ${tones[next].fill}`} />
         </>
       )}
