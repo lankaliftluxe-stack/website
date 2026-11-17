@@ -9,7 +9,7 @@ export function ScriptWord({ children, size = "title" }: { children: ReactNode; 
 
 // light: on cream/white. brand: on Tropical Green. accent: on Sunshine Yellow (script word turns green).
 const tones = {
-  light: { eyebrow: "", title: "text-text-primary", sub: "text-text-secondary" },
+  light: { eyebrow: "text-text-highlight-strong", title: "text-text-primary", sub: "text-text-secondary" },
   brand: { eyebrow: "", title: "text-text-on-brand", sub: "text-text-on-brand" },
   accent: { eyebrow: "text-derived-green-dark", title: "text-neutral-white [&_.script]:text-text-brand", sub: "text-derived-green-dark" },
 };

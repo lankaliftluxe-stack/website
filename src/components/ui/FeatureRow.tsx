@@ -20,7 +20,7 @@ export default function FeatureRow({ image, eyebrow, title, text, cta, href, rev
         <Image src={image} alt="" fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
-        <Eyebrow>{eyebrow}</Eyebrow>
+        <Eyebrow color="text-text-highlight-strong">{eyebrow}</Eyebrow>
         <h3 className="text-[26px] font-bold leading-10 text-text-primary">{title}</h3>
         <p className="type-body-large text-text-secondary">{text}</p>
         {cta && <Button variant="accent" href={href}>{cta}</Button>}

@@ -52,7 +52,7 @@ export default function Carousel({ children, label }: { children: ReactNode; lab
       </div>
       <div className="flex items-center gap-6">
         <button type="button" aria-label="Previous reviews" disabled={page === 0} onClick={() => goTo(page - 1)} className={arrow}>←</button>
-        <div className="flex gap-2">
+        <div className="flex">
           {Array.from({ length: pages }, (_, i) => (
             <button
               key={i}
@@ -60,8 +60,10 @@ export default function Carousel({ children, label }: { children: ReactNode; lab
               aria-label={`Go to page ${i + 1}`}
               aria-current={i === page}
               onClick={() => goTo(i)}
-              className={`size-3 rounded-full ${i === page ? "bg-action-accent" : "bg-derived-sand-dark"}`}
-            />
+              className="group flex size-6 items-center justify-center"
+            >
+              <span className={`size-3 rounded-full ${i === page ? "bg-action-accent" : "bg-derived-sand-dark"}`} />
+            </button>
           ))}
         </div>
         <button type="button" aria-label="Next reviews" disabled={page === pages - 1} onClick={() => goTo(page + 1)} className={arrow}>→</button>

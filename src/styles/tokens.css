@@ -36,6 +36,9 @@
   --color-text-on-accent: var(--color-neutral-ink);
   --color-text-brand: var(--color-brand-tropical-green);
   --color-text-highlight: var(--color-brand-coral-orange);
+  /* darker orange for orange text on cream/white (accessible contrast): small text 4.8:1, large (24px+) text 3.7:1 */
+  --color-text-highlight-strong: #b45309;
+  --color-text-highlight-large: #c76a00;
   --color-text-error: var(--color-brand-tropical-coral);
 
   --color-border-default: var(--color-derived-sand-dark);

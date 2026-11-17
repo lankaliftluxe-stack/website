@@ -49,8 +49,8 @@ export default function FloatingWhatsApp() {
     <a
       ref={ref}
       href={site.whatsappUrl}
-      className={`type-button fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-full py-3.5 pl-5 pr-6 text-neutral-white shadow-button transition-colors duration-300 ${
-        orange ? "bg-action-accent hover:bg-action-accent-hover" : "bg-action-primary hover:bg-action-primary-hover"
+      className={`type-button fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-full py-3.5 pl-5 pr-6 shadow-button transition-colors duration-300 ${
+        orange ? "bg-action-accent text-text-on-accent hover:bg-action-accent-hover" : "bg-action-primary text-neutral-white hover:bg-action-primary-hover"
       }`}
     >
       <Icon name="whatsapp" size={26} />

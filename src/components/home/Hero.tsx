@@ -1,4 +1,5 @@
 import Image from "next/image";
+import HeroVideo from "./HeroVideo";
 import Eyebrow from "../ui/Eyebrow";
 import Button from "../ui/Button";
 import ButtonOnDark from "../ui/ButtonOnDark";
@@ -19,10 +20,8 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden text-text-on-brand">
       <Image src="/images/home/hero/1.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
-      {/* Photo above is the fallback until the video loads (or if it fails). Muted + playsInline are required for autoplay. */}
-      <video autoPlay muted loop playsInline preload="metadata" aria-hidden className="absolute inset-0 size-full object-cover">
-        <source src="/video/hero.mp4" type="video/mp4" />
-      </video>
+      {/* The photo above is the first paint; the video fades over it once loaded (see HeroVideo). */}
+      <HeroVideo src="/video/hero.mp4" />
       <div className="absolute inset-0 bg-bg-dark opacity-40" />
       <div className="container-page relative flex flex-col gap-16 pb-10 pt-12 lg:pt-22">
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-start">

@@ -7,7 +7,7 @@ export default function IconRing({ icon, label }: { icon: string; label: string 
       <span className="flex size-12 shrink-0 items-center justify-center rounded-full border-[1.5px] border-derived-green-dark">
         <Icon name={icon} color="var(--color-derived-green-dark)" />
       </span>
-      <span className="type-button whitespace-nowrap text-derived-green-dark">{label}</span>
+      <span className="type-button whitespace-nowrap text-text-on-accent">{label}</span>
     </div>
   );
 }

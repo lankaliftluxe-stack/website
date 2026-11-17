@@ -13,7 +13,7 @@ export default function Select({ label, helper, placeholder = "Select an option"
           id={fid}
           disabled={disabled}
           defaultValue=""
-          className="peer w-full appearance-none rounded-sm border-[1.5px] border-border-default bg-bg-surface py-3 pl-4 pr-10 type-body outline-none invalid:text-text-disabled focus:border-2 focus:border-border-focus disabled:bg-bg-muted disabled:text-text-disabled"
+          className="peer w-full appearance-none rounded-sm border-[1.5px] border-border-default bg-bg-surface py-3 pl-4 pr-10 type-body outline-none invalid:text-text-secondary focus:border-2 focus:border-border-focus disabled:bg-bg-muted disabled:text-text-disabled"
           required
           {...props}
         >

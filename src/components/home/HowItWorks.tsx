@@ -23,7 +23,7 @@ function StepCard({ step, icon, title, text, className = "" }: (typeof steps)[nu
     <article className={`flex flex-col gap-3 rounded-[3px] bg-bg-surface p-7 text-text-primary ${className}`}>
       <div className="flex items-center gap-3">
         <IconCircle><Icon name={icon} size={22} color="var(--color-derived-green-dark)" /></IconCircle>
-        <Eyebrow>Step 0{step}</Eyebrow>
+        <Eyebrow color="text-text-highlight-strong">Step 0{step}</Eyebrow>
       </div>
       <h3 className="type-h4">{title}</h3>
       <p className="type-body text-text-secondary">{text}</p>
@@ -103,7 +103,7 @@ export default function HowItWorks() {
         {/* Booking ticket with "paid" stamp */}
         <div className={`absolute left-[1.56%] top-85 flex overflow-clip rounded-[3px] bg-bg-surface text-text-primary ${reveal} group-data-[state=play]/play:delay-3300`}>
           <div className="flex flex-col gap-2.5 py-6 pl-6 pr-5">
-            <Eyebrow>Booking confirmed</Eyebrow>
+            <Eyebrow color="text-text-highlight-strong">Booking confirmed</Eyebrow>
             <p className="type-h3">CMB → Kandy</p>
             <p className="flex gap-4 type-caption text-text-secondary"><span>20 Dec · 14:20</span><span>Comfort Sedan</span><span>2 guests</span></p>
           </div>
@@ -119,7 +119,7 @@ export default function HowItWorks() {
           <Image src="/images/home/how-it-works/1.jpg" alt="Guests waving from a Sri Lankan train" fill sizes="380px" className="rounded-[3px] object-cover" />
         </div>
         <div className={`absolute left-[66.5%] top-182 flex rotate-6 flex-col items-center gap-0.5 rounded-[3px] bg-bg-surface px-5 py-3.5 ${pop} group-data-[state=play]/play:delay-5600`}>
-          <Eyebrow>Welcome</Eyebrow>
+          <Eyebrow color="text-text-highlight-strong">Welcome</Eyebrow>
           <span className="type-h4 text-text-primary">Emma &amp; James</span>
         </div>
 
