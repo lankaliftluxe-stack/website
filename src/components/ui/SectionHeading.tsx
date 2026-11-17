@@ -27,7 +27,7 @@ type Props = {
 export default function SectionHeading({ eyebrow, eyebrowClass, titleClass, title, subtitle, align = "center", tone = "light" }: Props) {
   const t = tones[tone];
   return (
-    <div data-aos="fade-up" className={`flex flex-col gap-3 ${align === "center" ? "items-center text-center" : "items-start"}`}>
+    <div data-aos="fade-up" suppressHydrationWarning className={`flex flex-col gap-3 ${align === "center" ? "items-center text-center" : "items-start"}`}>
       {eyebrow && <Eyebrow color={eyebrowClass ?? (t.eyebrow || undefined)}>{eyebrow}</Eyebrow>}
       <h2 className={`type-h2 ${titleClass ?? t.title}`}>{title}</h2>
       {subtitle && <p className={`type-body-large max-w-180 ${t.sub}`}>{subtitle}</p>}
