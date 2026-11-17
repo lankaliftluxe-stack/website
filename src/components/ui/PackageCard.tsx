@@ -8,7 +8,7 @@ type Props = { image: string; duration: string; title: string; route: string; hi
 // Tour package: photo with duration badge, route, highlights and a "From" price with a button.
 export default function PackageCard({ image, duration, title, route, highlights, price, href = "/private-tours" }: Props) {
   return (
-    <article className="group flex flex-col overflow-clip rounded-[3px] border border-border-default bg-bg-surface transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <article data-aos="fade-up" className="group flex flex-col overflow-clip rounded-[3px] border border-border-default bg-bg-surface transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="relative h-55 w-full overflow-hidden">
         <Image src={image} alt={title} fill sizes="(min-width: 1024px) 302px, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none" />
         <Badge className="absolute left-4 top-4 px-3 py-1.5 type-caption uppercase">{duration}</Badge>

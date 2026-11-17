@@ -40,3 +40,6 @@ body {
 }
 .leaf-sway { transform-origin: 50% 100%; }
 [data-breeze] .leaf-sway { animation: leaf-sway 1s ease-in-out; }
+
+/* AOS limits transitions to opacity/transform; keep the cards' hover lift (translate) and shadow animating too */
+html body [data-aos][data-aos] { transition-property: opacity, transform, translate, box-shadow; }
