@@ -8,7 +8,7 @@ export default function InputField({ label, helper, error, id, disabled, classNa
     ? "border-2 border-border-error"
     : "border-[1.5px] border-border-default focus:border-2 focus:border-border-focus";
   return (
-    <div className={`flex w-[360px] max-w-full flex-col gap-2 ${className}`}>
+    <div className={`flex w-full flex-col gap-2 ${className}`}>
       <label htmlFor={fid} className={`type-input ${disabled ? "text-text-disabled" : ""}`}>{label}</label>
       <input
         id={fid}

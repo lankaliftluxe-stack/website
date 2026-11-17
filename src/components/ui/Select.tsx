@@ -6,7 +6,7 @@ type Props = SelectHTMLAttributes<HTMLSelectElement> & { label: string; helper?:
 export default function Select({ label, helper, placeholder = "Select an option", options, id, disabled, className = "", ...props }: Props) {
   const fid = id ?? props.name ?? label;
   return (
-    <div className={`flex w-[360px] max-w-full flex-col gap-2 ${className}`}>
+    <div className={`flex w-full flex-col gap-2 ${className}`}>
       <label htmlFor={fid} className={`type-input ${disabled ? "text-text-disabled" : ""}`}>{label}</label>
       <div className="relative">
         <select

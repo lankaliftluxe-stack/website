@@ -5,8 +5,8 @@ type Props = { image?: string; title: string; subtitle: string; meta: string };
 
 export default function DestinationCard({ image, title, subtitle, meta }: Props) {
   return (
-    <article className="group flex w-[296px] flex-col overflow-clip bg-bg-surface shadow-card hover:shadow-elevated">
-      <div className="relative h-[200px] w-full bg-tropical-sea">
+    <article className="group flex w-74 flex-col overflow-clip bg-bg-surface shadow-card hover:shadow-elevated">
+      <div className="relative h-50 w-full bg-tropical-sea">
         {image && <Image src={image} alt={title} fill sizes="296px" className="object-cover" />}
       </div>
       <div className="flex flex-col gap-1 p-4">

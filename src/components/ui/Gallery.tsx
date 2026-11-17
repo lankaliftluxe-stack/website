@@ -7,7 +7,7 @@ export default function Gallery({ rows }: { rows: string[][] }) {
       {rows.map((row, r) => (
         <div key={r} className="flex gap-4 max-md:flex-col">
           {row.map((src) => (
-            <div key={src} className="relative h-[280px] md:flex-1 overflow-clip">
+            <div key={src} className="relative h-70 md:flex-1 overflow-clip">
               <Image src={src} alt="" fill sizes="(min-width: 1280px) 632px, 50vw" className="object-cover" />
             </div>
           ))}

@@ -1,12 +1,34 @@
 import Card from "./Card";
 import Icon from "./Icon";
 
-// Static (closed) FAQ row. Expand/collapse is not built yet.
-export default function FaqItem({ question }: { question: string }) {
+type Props = { question: string; answer?: string; open?: boolean; variant?: "card" | "line" };
+
+// Question that expands to show the answer (native <details>, no JS).
+// "card": bordered card with a plus icon (Components page). "line": divider row with an orange +/− (Home FAQ).
+export default function FaqItem({ question, answer, open, variant = "card" }: Props) {
+  if (variant === "line") {
+    return (
+      <details open={open} className="group w-full border-b border-border-default py-6">
+        <summary className="flex cursor-pointer list-none items-center gap-6 [&::-webkit-details-marker]:hidden">
+          <span className="type-button-large flex-1 text-text-primary">{question}</span>
+          <span aria-hidden className="type-h4 text-text-highlight">
+            <span className="group-open:hidden">+</span>
+            <span className="hidden group-open:inline">−</span>
+          </span>
+        </summary>
+        {answer && <p className="type-body mt-3 text-text-secondary">{answer}</p>}
+      </details>
+    );
+  }
   return (
-    <Card className="flex w-[360px] max-w-full items-center justify-between gap-4 px-6 py-5">
-      <p className="type-body-bold flex-1">{question}</p>
-      <Icon name="plus" size={22} />
+    <Card className="w-90 max-w-full">
+      <details open={open} className="group">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
+          <span className="type-body-bold flex-1">{question}</span>
+          <Icon name="plus" size={22} className="group-open:rotate-45" />
+        </summary>
+        {answer && <p className="type-body px-6 pb-5 text-text-secondary">{answer}</p>}
+      </details>
     </Card>
   );
 }

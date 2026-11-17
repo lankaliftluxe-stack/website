@@ -17,16 +17,16 @@ type Props = {
 // 440px inner-page hero: photo, 80% green overlay, breadcrumb, title with script word, text and buttons.
 export default function PageHero({ image, page, title, accent, text, primary, secondary }: Props) {
   return (
-    <section className="relative flex min-h-[440px] flex-col justify-center gap-5 overflow-clip px-5 py-12 text-white lg:px-[72px]">
+    <section className="relative flex min-h-110 flex-col justify-center gap-5 overflow-clip px-5 py-12 text-neutral-white lg:px-18">
       <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-bg-brand opacity-80" />
       <div className="relative flex flex-col items-start gap-5">
         <p className="flex items-center gap-2 type-body-small">
           <Link href="/">Home</Link> / <span className="type-body-bold text-action-accent">{page}</span>
         </p>
-        <h1 className="type-h1 max-w-[820px]">{title} <span className="script type-script-display text-text-highlight">{accent}</span></h1>
-        <p className="type-body-large max-w-[640px]">{text}</p>
-        <div className="flex flex-wrap gap-[14px]">
+        <h1 className="type-h1 max-w-205">{title} <ScriptWord size="display">{accent}</ScriptWord></h1>
+        <p className="type-body-large max-w-160">{text}</p>
+        <div className="flex flex-col items-start gap-3.5 sm:flex-row">
           <Button variant="accent">{primary}</Button>
           {secondary && <ButtonOnDark size="medium" className="h-14 !py-0">{secondary}</ButtonOnDark>}
         </div>

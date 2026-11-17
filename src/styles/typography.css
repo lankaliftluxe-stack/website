@@ -1,30 +1,32 @@
-/* Type styles from Figma (Typography page, desktop sizes). Use as classes: <h1 class="type-h1">. */
-.type-script-display { font: 700 64px/72px var(--font-script); }
-.type-script-title { font: 700 44px/52px var(--font-script); }
-.type-script-accent { font: 600 32px/40px var(--font-script); }
-.type-script-small { font: 500 24px/32px var(--font-script); }
+/* Type styles from Figma (Typography page, desktop sizes). Defined with @utility so breakpoint variants work, e.g. "type-body-small lg:type-body". */
+@utility type-script-display { font: 700 64px/72px var(--font-script); }
+@utility type-script-title { font: 700 44px/52px var(--font-script); }
+@utility type-script-accent { font: 600 32px/40px var(--font-script); }
+@utility type-script-small { font: 500 24px/32px var(--font-script); }
 
-.type-h1 { font: 700 56px/64px var(--font-heading); letter-spacing: -0.5px; }
-.type-h2 { font: 700 44px/52px var(--font-heading); letter-spacing: -0.3px; }
+@utility type-h1 { font: 700 56px/64px var(--font-heading); letter-spacing: -0.5px; }
+@utility type-h2 { font: 700 44px/52px var(--font-heading); letter-spacing: -0.3px; }
 /* Figma labels H3-H5 "Poppins SemiBold", but the text styles and every component use Quicksand Bold; we follow the styles.
    Heading/H3 Italic in Figma is also plain Quicksand Bold, so it has no separate class. */
-.type-h3 { font: 700 32px/40px var(--font-body); }
-.type-h4 { font: 700 24px/32px var(--font-body); }
-.type-h5 { font: 700 20px/28px var(--font-body); }
-.type-h1-italic { font-style: italic; }
-.type-h2-italic { font-style: italic; }
+@utility type-h3 { font: 700 32px/40px var(--font-body); }
+@utility type-h4 { font: 700 24px/32px var(--font-body); }
+@utility type-h5 { font: 700 20px/28px var(--font-body); }
+/* No Figma text style: the 22/24 Quicksand Bold title used on vehicle and package cards. */
+@utility type-title { font: 700 22px/24px var(--font-body); }
+@utility type-h1-italic { font-style: italic; }
+@utility type-h2-italic { font-style: italic; }
 
-.type-body-large { font: 400 18px/28px var(--font-body); }
-.type-body { font: 400 16px/24px var(--font-body); }
-.type-body-bold { font: 700 16px/24px var(--font-body); }
-.type-body-small { font: 400 14px/20px var(--font-body); }
-.type-caption { font: 500 12px/16px var(--font-body); letter-spacing: 0.1px; }
-.type-overline { font: 700 12px/16px var(--font-body); letter-spacing: 1.2px; text-transform: uppercase; }
+@utility type-body-large { font: 400 18px/28px var(--font-body); }
+@utility type-body { font: 400 16px/24px var(--font-body); }
+@utility type-body-bold { font: 700 16px/24px var(--font-body); }
+@utility type-body-small { font: 400 14px/20px var(--font-body); }
+@utility type-caption { font: 500 12px/16px var(--font-body); letter-spacing: 0.1px; }
+@utility type-overline { font: 700 12px/16px var(--font-body); letter-spacing: 1.2px; text-transform: uppercase; }
 
-.type-button-large { font: 700 18px/24px var(--font-body); letter-spacing: 0.2px; }
-.type-button { font: 700 16px/20px var(--font-body); letter-spacing: 0.2px; }
-.type-nav { font: 600 15px/20px var(--font-body); letter-spacing: 0.1px; }
-.type-input { font: 600 14px/20px var(--font-body); }
+@utility type-button-large { font: 700 18px/24px var(--font-body); letter-spacing: 0.2px; }
+@utility type-button { font: 700 16px/20px var(--font-body); letter-spacing: 0.2px; }
+@utility type-nav { font: 600 15px/20px var(--font-body); letter-spacing: 0.1px; }
+@utility type-input { font: 600 14px/20px var(--font-body); }
 
 /* Mobile (390 frames): Figma has only "Heading/Mobile H1" 38/46/-0.3 and "Heading/Mobile H2" 30/38/-0.2.
    H3-H5, body and labels keep their desktop sizes on mobile frames. The script word inside a mobile
@@ -32,5 +34,6 @@
 @media (max-width: 639px) {
   .type-h1 { font-size: 38px; line-height: 46px; letter-spacing: -0.3px; }
   .type-h2 { font-size: 30px; line-height: 38px; letter-spacing: -0.2px; }
-  .type-h2 .script, .type-h1 .script { font: 600 32px/40px var(--font-script); }
+  .type-h1 .script { font: 700 44px/52px var(--font-script); }
+  .type-h2 .script { font: 600 32px/40px var(--font-script); }
 }

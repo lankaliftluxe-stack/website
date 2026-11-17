@@ -15,7 +15,8 @@ body {
 
 .container-page {
   width: 100%;
-  max-width: var(--container-max);
+  /* --container-max is the content width (1280 in a 1440 frame), so the gutters sit outside it */
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 const sizes = { sm: "size-8", md: "size-11", lg: "size-14", xl: "size-24" };
 const colors = {
-  green: "bg-action-primary text-white",
+  green: "bg-action-primary text-neutral-white",
   turquoise: "bg-bg-accent text-text-on-brand",
   yellow: "bg-action-accent text-derived-green-dark",
   mist: "bg-neutral-mist",

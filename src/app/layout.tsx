@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Dancing_Script, Poppins, Quicksand } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 
 const poppins = Poppins({ subsets: ["latin"], weight: "700", style: ["normal", "italic"], variable: "--font-poppins" });
 const quicksand = Quicksand({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-quicksand" });
@@ -14,7 +17,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} ${quicksand.variable} ${dancing.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+        <Footer />
+        <FloatingWhatsApp />
+      </body>
     </html>
   );
 }

@@ -13,7 +13,7 @@ type Props = {
 };
 
 // Photo on top, title and a small meta line below. Used for route, tour and vehicle cards.
-export default function MediaCard({ image, imageHeight = 160, title, titleClass = "type-h5", meta, children, className = "w-[300px]" }: Props) {
+export default function MediaCard({ image, imageHeight = 160, title, titleClass = "type-h5", meta, children, className = "w-75" }: Props) {
   return (
     <Card className={className}>
       <div className="relative w-full" style={{ height: imageHeight }}>

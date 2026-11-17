@@ -59,6 +59,13 @@
   --background-image-tropical-sea: linear-gradient(to right, #0a7c6e, #00a896, #00b4d8);
   --background-image-sunset: linear-gradient(to right, #f59e0b, #ff6b35, #f94144);
   --background-image-sand: linear-gradient(to right, #f7e7ce, #fafafa);
+  --background-image-card-overlay: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-neutral-ink) 5%, transparent) 0%,
+    color-mix(in srgb, var(--color-neutral-ink) 35%, transparent) 35%,
+    color-mix(in srgb, var(--color-neutral-ink) 80%, transparent) 70%,
+    color-mix(in srgb, var(--color-neutral-ink) 97%, transparent) 100%
+  );
 
   /* Spacing, 4px base */
   --space-1: 4px;
