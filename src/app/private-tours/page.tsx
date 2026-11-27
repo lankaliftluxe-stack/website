@@ -12,22 +12,15 @@ import DayCard from "@/components/ui/DayCard";
 import FilterGrid from "@/components/ui/FilterGrid";
 import IconFeature from "@/components/ui/IconFeature";
 import ReviewCard from "@/components/ui/ReviewCard";
+import { getCards } from "@/sanity/getCards";
+import { privateTours, tourFilters } from "@/sanity/fallback";
 
 export const metadata: Metadata = {
   title: "Private Tours",
   description: "Tailor-made private tours of Sri Lanka with a private driver and local guide. Choose a ready-made route or build your own.",
 };
 
-const filters = ["All tours", "Culture", "Beaches", "Wildlife", "Hill country", "Day trips"];
-// shortcut: prices are the design's placeholders until confirmed.
-const tours = [
-  { duration: "5 days", title: "Cultural Triangle", text: "Sigiriya, Dambulla, Polonnaruwa and Kandy with expert local guides.", tags: ["Culture"] },
-  { duration: "4 days", title: "Hill Country and Tea", text: "Scenic train rides, tea estates and misty viewpoints around Ella.", tags: ["Hill country"] },
-  { duration: "3 days", title: "South Coast Escape", text: "Golden beaches, Galle Fort and whale watching in Mirissa.", tags: ["Beaches"] },
-  { duration: "2 days", title: "Yala Safari Adventure", text: "Jeep safaris in search of leopards and elephants.", tags: ["Wildlife"] },
-  { duration: "1 day", title: "Tea Country Day Trip", text: "Walk through plantations and taste fresh Ceylon tea.", tags: ["Hill country", "Day trips"] },
-  { duration: "2 days", title: "Kandy and Temples", text: "Sacred temples, botanical gardens and cultural shows.", tags: ["Culture"] },
-];
+const filters = ["All tours", ...tourFilters];
 const days = [
   { title: "Airport to Sigiriya", text: "Pickup at CMB, lunch stop and sunset at the Lion Rock." },
   { title: "Sigiriya and Dambulla", text: "Climb the fortress, visit the cave temples." },
@@ -48,7 +41,8 @@ const reviews = [
   { text: "Child seats were ready and the price matched the quote. We will book again next year.", name: "Sophie, Australia" },
 ];
 
-export default function PrivateToursPage() {
+export default async function PrivateToursPage() {
+  const tours = await getCards("privateTour", privateTours, { width: 832, height: 420 });
   return (
     <main>
       <PageHero
@@ -72,10 +66,10 @@ export default function PrivateToursPage() {
         <FilterGrid
           filters={filters}
           className="grid w-full gap-6 md:grid-cols-2 lg:grid-cols-3"
-          items={tours.map((t, i) => ({
+          items={tours.map((t) => ({
             key: t.title,
-            tags: t.tags,
-            node: <TourCard {...t} price="€000 / person" image={`/images/private-tours/grid/${i + 1}.jpg`} />,
+            tags: t.tags ?? [],
+            node: <TourCard duration={t.duration} title={t.title} text={t.text} price={t.price} image={t.image} />,
           }))}
         />
       </Section>

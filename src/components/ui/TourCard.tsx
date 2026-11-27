@@ -21,7 +21,7 @@ export default function TourCard({ image, imageClass = "h-52.5", duration, title
   return (
     <Card className="group flex h-full flex-col transition-shadow hover:shadow-xl">
       <div className={`relative w-full shrink-0 overflow-hidden ${imageClass}`}>
-        <Image src={image} alt={title} fill sizes="(min-width: 1024px) 416px, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none" />
+        <Image src={image} alt={title} fill sizes="(min-width: 1024px) 416px, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
       </div>
       <div className="flex flex-1 flex-col items-start gap-3 p-6">
         <Badge className="px-3 py-1 type-caption">{duration}</Badge>

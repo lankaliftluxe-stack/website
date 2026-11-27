@@ -3,20 +3,22 @@ import Section from "../layout/Section";
 import SectionHeading, { ScriptWord } from "../ui/SectionHeading";
 import ReviewCard from "../ui/ReviewCard";
 import Carousel from "../ui/Carousel";
+import { getCards } from "@/sanity/getCards";
+import { reviews } from "@/sanity/fallback";
 
-// shortcut: scores and reviews are the design's placeholders; replace with real, verified feedback before launch.
+// shortcut: scores are the design's placeholders; replace with real, verified ones before launch.
 const sources = [
   { name: "Google", score: "4.9" },
   { name: "TripAdvisor", score: "5.0" },
   { name: "Facebook", score: "4.8" },
 ];
-const review = { text: "Placeholder for a real guest review. Short, specific and honest feedback about the driver, vehicle and trip.", name: "Guest name", detail: "Country, trip type" };
 
 function Divider() {
   return <span className="h-12 w-px bg-border-default max-sm:hidden" />;
 }
 
-export default function Testimonials() {
+export default async function Testimonials() {
+  const guestReviews = await getCards("review", reviews);
   return (
     <Section tone="brand" sprigs next="page" frond="left">
       <SectionHeading
@@ -47,9 +49,8 @@ export default function Testimonials() {
         ))}
       </div>
 
-      {/* shortcut: six identical placeholder reviews so the carousel has two pages; replace with real reviews. */}
       <Carousel label="Guest reviews">
-        {Array.from({ length: 6 }, (_, i) => <ReviewCard key={i} {...review} className="w-full" />)}
+        {guestReviews.map((r, i) => <ReviewCard key={i} text={r.text} name={r.name} detail={r.detail} className="w-full" />)}
       </Carousel>
     </Section>
   );

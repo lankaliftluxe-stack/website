@@ -8,8 +8,8 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const variants = {
-  primary: "bg-action-primary text-neutral-white shadow-button hover:bg-action-primary-hover disabled:bg-action-disabled disabled:shadow-none",
-  accent: "bg-action-accent text-text-on-accent shadow-button hover:bg-action-accent-hover disabled:bg-action-disabled disabled:shadow-none",
+  primary: "bg-action-primary text-neutral-white hover:bg-action-primary-hover disabled:bg-action-disabled",
+  accent: "bg-action-accent text-text-on-accent hover:bg-action-accent-hover disabled:bg-action-disabled",
   dark: "bg-derived-green-dark text-neutral-white hover:bg-bg-dark",
   outline: "border-2 border-border-brand text-text-brand hover:bg-bg-muted disabled:border-border-default disabled:bg-transparent disabled:text-text-disabled",
   ghost: "text-text-brand hover:bg-bg-muted disabled:bg-transparent disabled:text-text-disabled",

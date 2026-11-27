@@ -89,7 +89,6 @@
   --radius-full: 999px;
 
   /* Shadows, tinted with green (#087F5B) */
-  --shadow-button: 0 4px 12px rgb(8 127 91 / 0.25);
   --shadow-card: 0 8px 24px rgb(8 127 91 / 0.14);
   --shadow-elevated: 0 16px 40px rgb(8 127 91 / 0.2);
 

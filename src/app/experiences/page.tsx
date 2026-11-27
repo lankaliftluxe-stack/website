@@ -8,21 +8,14 @@ import ActivityCard from "@/components/ui/ActivityCard";
 import Button from "@/components/ui/Button";
 import IconStrip from "@/components/ui/IconStrip";
 import Gallery from "@/components/ui/Gallery";
+import { getCards } from "@/sanity/getCards";
+import { activities } from "@/sanity/fallback";
 
 export const metadata: Metadata = {
   title: "Experiences",
   description: "Safaris, temples, tea trains and street food. Add unforgettable Sri Lankan experiences to your transfer or tour.",
 };
 
-// shortcut: prices are the design's placeholders until confirmed.
-const activities = [
-  { icon: "hiking", title: "Wildlife Safari", text: "Half or full day jeep safaris with expert trackers.", duration: "4 to 8 hrs" },
-  { icon: "wat-phra-kaew", title: "Temples and Culture", text: "Visit sacred sites with a licensed local guide.", duration: "3 to 6 hrs" },
-  { icon: "beach", title: "Beach and Whales", text: "Sunrise whale watching and relaxed beach days.", duration: "3 to 5 hrs" },
-  { icon: "tea-leaf", title: "Tea and Train", text: "Scenic rail rides and tea estate tastings.", duration: "4 to 7 hrs" },
-  { icon: "camera", title: "Street Food Tour", text: "Taste rice and curry, hoppers and kottu.", duration: "3 hrs" },
-  { icon: "lotus", title: "Yoga and Wellness", text: "Seaside yoga, Ayurveda and spa days.", duration: "2 to 4 hrs" },
-];
 const promises = [
   { icon: "identity-card", label: "Licensed guides" },
   { icon: "shield-badge", label: "Fully insured" },
@@ -31,7 +24,8 @@ const promises = [
 ];
 const moments = Array.from({ length: 8 }, (_, i) => `/images/experiences/moments/${i + 1}.jpg`);
 
-export default function ExperiencesPage() {
+export default async function ExperiencesPage() {
+  const things = await getCards("activity", activities, { width: 832, height: 440 });
   return (
     <main>
       <PageHero
@@ -48,7 +42,7 @@ export default function ExperiencesPage() {
       <Section next="brand" frond="left" id="adventures">
         <SectionHeading eyebrow="Things to do" eyebrowClass="text-text-brand" title={<>Pick your <ScriptWord>adventure</ScriptWord></>} />
         <div className="grid w-full gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {activities.map((a, i) => <ActivityCard key={a.title} {...a} price="From €000" image={`/images/experiences/grid/${i + 1}.jpg`} />)}
+          {things.map((a) => <ActivityCard key={a.title} icon={a.icon} title={a.title} text={a.text} duration={a.duration} price={a.price} image={a.image} />)}
         </div>
       </Section>
 

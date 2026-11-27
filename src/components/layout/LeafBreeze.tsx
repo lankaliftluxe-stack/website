@@ -5,7 +5,6 @@ import { useEffect } from "react";
 // (see globals.css). Not restarted mid-sway, so the leaves always settle back smoothly.
 export default function LeafBreeze() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const root = document.documentElement;
     let timer = 0;
     const onMove = () => {

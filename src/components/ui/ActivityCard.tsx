@@ -9,7 +9,7 @@ export default function ActivityCard({ image, icon, title, text, duration, price
   return (
     <Card className="group flex h-full flex-col transition-shadow hover:shadow-xl">
       <div className="relative h-55 w-full shrink-0 overflow-hidden">
-        <Image src={image} alt={title} fill sizes="(min-width: 1024px) 416px, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none" />
+        <Image src={image} alt={title} fill sizes="(min-width: 1024px) 416px, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-6">
         <div className="flex items-center gap-3">

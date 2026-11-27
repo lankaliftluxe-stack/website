@@ -11,7 +11,7 @@ export default function RouteCard({ image, title, meta, price, href = "/booking"
     <Card className="group transition-shadow hover:shadow-xl">
       <Link href={href} className="flex flex-col">
         <div className="relative h-37.5 w-full overflow-hidden">
-          <Image src={image} alt={title} fill sizes="(min-width: 1024px) 310px, 50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none" />
+          <Image src={image} alt={title} fill sizes="(min-width: 1024px) 310px, 50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
         </div>
         <div className="flex flex-col gap-1.5 p-4.5">
           <h3 className="type-h5">{title}</h3>

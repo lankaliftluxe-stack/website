@@ -6,13 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed": "sanity exec scripts/seed.ts --with-user-token"
   },
   "dependencies": {
+    "@sanity/image-url": "^2.2.0",
     "aos": "^2.3.4",
     "next": "16.4.6",
+    "next-sanity": "^13.5.1",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sanity": "^6.25.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

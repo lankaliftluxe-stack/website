@@ -10,7 +10,7 @@ export default function RideCard({ image, name, guests, bags, href = "/booking" 
   return (
     <Card className="group flex flex-col transition-shadow hover:shadow-xl">
       <div className="relative h-50 w-full overflow-hidden">
-        <Image src={image} alt={name} fill sizes="(min-width: 1024px) 416px, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none" />
+        <Image src={image} alt={name} fill sizes="(min-width: 1024px) 416px, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
       </div>
       <div className="flex flex-col gap-3 p-6">
         <h3 className="type-h4">{name}</h3>

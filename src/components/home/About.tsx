@@ -16,10 +16,10 @@ export default function About() {
       {/* Photo collage: proportions taken from the 600x600 Figma frame */}
       <div className="relative aspect-square w-full max-w-150 shrink-0">
         <div className="group absolute left-0 top-[10%] h-[90%] w-[78.33%] overflow-hidden">
-          <Image src="/images/home/about/1.jpg" alt="Sri Lankan coastline from above" fill sizes="(min-width: 1024px) 470px, 80vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none" />
+          <Image src="/images/home/about/1.jpg" alt="Sri Lankan coastline from above" fill sizes="(min-width: 1024px) 470px, 80vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
         </div>
         <div className="group absolute left-[56.67%] top-0 h-1/2 w-[43.33%] overflow-hidden border-10 border-bg-page">
-          <Image src="/images/home/about/2.jpg" alt="Ancient temple ruins" fill sizes="260px" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none" />
+          <Image src="/images/home/about/2.jpg" alt="Ancient temple ruins" fill sizes="260px" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
         </div>
         <div className="absolute left-[6.67%] top-[66.67%] flex flex-col gap-1 bg-bg-brand px-7 py-6 text-text-on-brand">
           <span className="type-h2"><CountUp to={10} suffix="+" /></span>

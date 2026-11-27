@@ -12,6 +12,8 @@ import RouteCard from "@/components/ui/RouteCard";
 import RideCard from "@/components/ui/RideCard";
 import IconFeature from "@/components/ui/IconFeature";
 import FaqItem from "@/components/ui/FaqItem";
+import { getCards } from "@/sanity/getCards";
+import { airportRoutes } from "@/sanity/fallback";
 
 export const metadata: Metadata = {
   title: "Airport Transfers",
@@ -28,17 +30,6 @@ const steps = [
   { icon: "online-chat", title: "1. Request", text: "Send your flight and hotel details through the form or WhatsApp." },
   { icon: "price-tag", title: "2. Confirm", text: "Receive a fixed price and confirmation within minutes." },
   { icon: "airplane", title: "3. Arrive", text: "Your driver meets you in arrivals with a name board." },
-];
-// shortcut: prices are the design's placeholders until the client confirms rates.
-const routes = [
-  { title: "CMB → Negombo", meta: "25 min · 10 km" },
-  { title: "CMB → Colombo", meta: "45 min · 35 km" },
-  { title: "CMB → Galle", meta: "2 hrs · 140 km" },
-  { title: "CMB → Bentota", meta: "1.5 hrs · 95 km" },
-  { title: "CMB → Kandy", meta: "3 hrs · 115 km" },
-  { title: "CMB → Sigiriya", meta: "4 hrs · 170 km" },
-  { title: "CMB → Ella", meta: "7 hrs · 250 km" },
-  { title: "CMB → Mirissa", meta: "3.5 hrs · 190 km" },
 ];
 const rides = [
   { name: "Sedan", guests: "1 to 3 guests", bags: "2 large bags" },
@@ -63,7 +54,8 @@ const faqs = [
   { question: "What is the cancellation policy?", answer: pending },
 ];
 
-export default function AirportTransfersPage() {
+export default async function AirportTransfersPage() {
+  const routes = await getCards("airportRoute", airportRoutes, { width: 640, height: 300 });
   return (
     <main>
       <PageHero
@@ -121,7 +113,7 @@ export default function AirportTransfersPage() {
           subtitle="Prices are per vehicle, not per person. Placeholder prices shown until the client confirms rates."
         />
         <div className="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {routes.map((r, i) => <RouteCard key={r.title} {...r} price="From €000" image={`/images/airport-transfers/routes/${i + 1}.jpg`} />)}
+          {routes.map((r) => <RouteCard key={r.title} title={r.title} meta={r.meta} price={r.price} image={r.image} />)}
         </div>
       </Section>
 
