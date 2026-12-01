@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 import { createImageUrlBuilder } from "@sanity/image-url";
 import { defineQuery } from "next-sanity";
 import { client } from "./client";
@@ -23,9 +22,7 @@ const query = defineQuery(`*[_type == "vehicle" && defined(image.asset)] | order
 
 // One fleet list for Home, the Fleet page and Booking.
 export async function getVehicles(): Promise<Vehicle[]> {
-  "use cache";
-  cacheLife("minutes"); // edits in Sanity appear on the site within about a minute
-  const docs = await client.fetch(query);
+  const docs = await client.fetch(query, {}, { cache: "no-store" });
   if (!docs.length) return fallback;
   const images = createImageUrlBuilder(client);
   return docs.map((d: Record<string, unknown> & { name: string; image: { asset: { _ref: string } } }) => ({

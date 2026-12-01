@@ -3,8 +3,7 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components ("use cache") hangs on Cloudflare Workers, so pages read Sanity fresh on each request.
   images: { remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }] },
   turbopack: {
     rules: {

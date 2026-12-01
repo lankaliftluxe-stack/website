@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 import { createImageUrlBuilder } from "@sanity/image-url";
 import { defineQuery } from "next-sanity";
 import { client } from "@/sanity/client";
@@ -25,9 +24,7 @@ const query = defineQuery(`*[_type == "experience" && defined(image.asset)] | or
 }`);
 
 async function getExperiences() {
-  "use cache";
-  cacheLife("minutes"); // edits in Sanity appear on the site within about a minute
-  const docs = await client.fetch(query);
+  const docs = await client.fetch(query, {}, { cache: "no-store" });
   if (!docs.length) return fallback;
   const images = createImageUrlBuilder(client);
   return docs.map((d: (typeof fallback)[number] & { image: { asset: { _ref: string } } }) => ({
