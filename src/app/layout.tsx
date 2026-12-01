@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Dancing_Script, Poppins, Quicksand } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
@@ -7,7 +6,6 @@ import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import LeafBreeze from "@/components/layout/LeafBreeze";
 import AosInit from "@/components/layout/AosInit";
-import HideInStudio from "@/components/layout/HideInStudio";
 
 const poppins = Poppins({ subsets: ["latin"], weight: "700", style: ["normal", "italic"], variable: "--font-poppins" });
 const quicksand = Quicksand({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-quicksand" });
@@ -22,18 +20,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} ${quicksand.variable} ${dancing.variable}`}>
       <body>
-        <Suspense>
-          <HideInStudio><Header /></HideInStudio>
-        </Suspense>
+        <Header />
         {children}
-        <Suspense>
-          <HideInStudio>
-            <Footer />
-            <FloatingWhatsApp />
-            <LeafBreeze />
-            <AosInit />
-          </HideInStudio>
-        </Suspense>
+        <Footer />
+        <FloatingWhatsApp />
+        <LeafBreeze />
+        <AosInit />
       </body>
     </html>
   );

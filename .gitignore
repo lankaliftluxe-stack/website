@@ -42,3 +42,8 @@ next-env.d.ts
 
 # sanity
 /.sanity
+
+# Cloudflare
+.open-next
+.wrangler
+.dev.vars
