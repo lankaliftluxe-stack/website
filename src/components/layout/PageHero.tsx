@@ -17,12 +17,12 @@ type Props = {
   secondaryHref?: string;
 };
 
-// 440px inner-page hero: photo, 80% green overlay, breadcrumb, title with script word, text and buttons.
+// 440px inner-page hero: photo with lowered contrast under a 45% black shade, breadcrumb, title with script word, text and buttons.
 export default function PageHero({ image, page, title, accent, text, primary, primaryHref = "/booking", secondary, secondaryHref = site.whatsappUrl }: Props) {
   return (
     <section className="relative flex min-h-110 flex-col justify-center gap-5 overflow-clip px-5 py-12 text-neutral-white lg:px-18">
-      <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
-      <div className="absolute inset-0 bg-bg-brand opacity-80" />
+      <Image src={image} alt="" fill priority sizes="100vw" className="object-cover contrast-75" />
+      <div className="absolute inset-0 bg-black/45" />
       <div className="relative flex flex-col items-start gap-5">
         <p className="flex items-center gap-2 type-body-small">
           <Link href="/">Home</Link> / <span className="type-body-bold text-action-accent">{page}</span>

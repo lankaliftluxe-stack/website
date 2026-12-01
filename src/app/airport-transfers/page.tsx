@@ -6,8 +6,10 @@ import SectionHeading, { ScriptWord } from "@/components/ui/SectionHeading";
 import Card from "@/components/ui/Card";
 import InputField from "@/components/ui/InputField";
 import Button from "@/components/ui/Button";
+import ContactFields from "@/components/ui/ContactFields";
+import BookingLinkForm from "@/components/booking/BookingLinkForm";
 import CheckList from "@/components/ui/CheckList";
-import ValueCard from "@/components/ui/ValueCard";
+import ProcessSteps from "@/components/ui/ProcessSteps";
 import RouteCard from "@/components/ui/RouteCard";
 import RideCard from "@/components/ui/RideCard";
 import IconFeature from "@/components/ui/IconFeature";
@@ -27,9 +29,9 @@ const perks = [
   "Free waiting time and bottled water on board",
 ];
 const steps = [
-  { icon: "online-chat", title: "1. Request", text: "Send your flight and hotel details through the form or WhatsApp." },
-  { icon: "price-tag", title: "2. Confirm", text: "Receive a fixed price and confirmation within minutes." },
-  { icon: "airplane", title: "3. Arrive", text: "Your driver meets you in arrivals with a name board." },
+  { icon: "online-chat", title: "Request", text: "Send your flight and hotel details through the form or WhatsApp." },
+  { icon: "price-tag", title: "Confirm", text: "Receive a fixed price and confirmation within minutes." },
+  { icon: "airplane", title: "Arrive", text: "Your driver meets you in arrivals with a name board." },
 ];
 const rides = [
   { name: "Sedan", guests: "1 to 3 guests", bags: "2 large bags" },
@@ -80,11 +82,11 @@ export default async function AirportTransfersPage() {
           />
           <CheckList items={perks} />
         </div>
-        {/* GET to /booking so the booking page can pick the details up from the query string */}
         <Card id="get-price" className="w-full flex-1 scroll-mt-24 p-6 lg:p-9">
-          <form action="/booking" className="flex flex-col gap-4.5">
+          <BookingLinkForm className="flex flex-col gap-4.5">
             <input type="hidden" name="service" value="Airport transfer" />
             <h2 className="type-h4">Get your price</h2>
+            <ContactFields />
             <InputField name="pickup" label="Pickup" icon="pin" defaultValue="Bandaranaike Airport (CMB)" />
             <InputField name="dropoff" label="Drop-off" icon="pin" placeholder="Hotel or city" />
             <div className="grid gap-3.5 sm:grid-cols-2">
@@ -94,15 +96,13 @@ export default async function AirportTransfersPage() {
               <InputField name="flight" label="Flight number" icon="airplane" placeholder="e.g. UL 504" />
             </div>
             <Button type="submit" className="w-full">Get my price</Button>
-          </form>
+          </BookingLinkForm>
         </Card>
       </Section>
 
       <Section tone="brand" next="page" wave="layered" frond="right">
         <SectionHeading tone="brand" eyebrow="Simple process" title={<>How your <ScriptWord>pickup</ScriptWord> works</>} />
-        <div className="grid w-full gap-6 md:grid-cols-3">
-          {steps.map((s) => <ValueCard key={s.title} {...s} titleClass="type-h4" className="w-full px-7! py-8! text-text-primary" />)}
-        </div>
+        <ProcessSteps steps={steps} />
       </Section>
 
       <Section next="accent" frond="left">

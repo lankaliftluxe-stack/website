@@ -1,15 +1,17 @@
 "use client";
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import Card from "../ui/Card";
 import InputField from "../ui/InputField";
 import TextArea from "../ui/TextArea";
 import Button from "../ui/Button";
 import CheckList from "../ui/CheckList";
+import ContactFields from "../ui/ContactFields";
+import { fillContact } from "./contactStore";
 import { site } from "@/lib/site";
 
-const services = ["Airport transfer", "Private tour", "Chauffeur"];
+const services = ["Airport transfer", "Private tour", "Event transport", "Chauffeur"];
 const vehicles = [
   { name: "Economy Car", guests: "1–3 guests", image: "/images/fleet/grid/1.png" },
   { name: "Comfort Sedan", guests: "1–3 guests", image: "/images/fleet/grid/2.png" },
@@ -27,12 +29,19 @@ export function BookingForm({ initial = {} }: { initial?: Initial }) {
   const [vehicle, setVehicle] = useState(vehicles[1].name);
   const [passengers, setPassengers] = useState(initial.passengers ?? "");
   const [date, setDate] = useState(initial.date ?? "");
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (form.current) fillContact(form.current);
+  }, []);
 
   function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const lines = [
       "Booking request",
+      `Name: ${f.get("name")}`,
+      `Email: ${f.get("email")}`,
+      `Phone: ${f.get("phone")}`,
       `Service: ${service}`,
       `Vehicle: ${vehicle}`,
       `Pickup: ${f.get("pickup") || "-"}`,
@@ -54,9 +63,9 @@ export function BookingForm({ initial = {} }: { initial?: Initial }) {
   return (
     <div className="flex w-full flex-col items-start gap-10 lg:flex-row">
       <Card className="w-full flex-1 p-6 lg:p-10">
-        <form onSubmit={send} className="flex flex-col gap-5">
+        <form ref={form} onSubmit={send} className="flex flex-col gap-5">
           <h2 className="type-h3">Trip details</h2>
-          <div role="radiogroup" aria-label="Service" className="grid gap-2 sm:grid-cols-3">
+          <div role="radiogroup" aria-label="Service" className="grid gap-2 sm:grid-cols-4">
             {services.map((s) => (
               <button
                 key={s}
@@ -78,6 +87,10 @@ export function BookingForm({ initial = {} }: { initial?: Initial }) {
             <InputField name="date" label="Date" icon="calendar" placeholder="Select date" value={date} onChange={(e) => setDate(e.target.value)} />
             <InputField name="time" label="Time" icon="clock" placeholder="Select time" defaultValue={initial.time} />
             <InputField name="passengers" label="Passengers" icon="person" placeholder="2 adults" value={passengers} onChange={(e) => setPassengers(e.target.value)} />
+          </div>
+          <h3 className="type-h5">Your details</h3>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <ContactFields />
           </div>
           <h3 className="type-h5">Choose a vehicle</h3>
           <div role="radiogroup" aria-label="Vehicle" className="grid gap-3.5 sm:grid-cols-3">

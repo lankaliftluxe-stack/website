@@ -6,6 +6,8 @@ import SectionHeading, { ScriptWord } from "@/components/ui/SectionHeading";
 import Card from "@/components/ui/Card";
 import InputField from "@/components/ui/InputField";
 import Button from "@/components/ui/Button";
+import ContactFields from "@/components/ui/ContactFields";
+import BookingLinkForm from "@/components/booking/BookingLinkForm";
 import CheckList from "@/components/ui/CheckList";
 import TourCard from "@/components/ui/TourCard";
 import DayCard from "@/components/ui/DayCard";
@@ -87,17 +89,16 @@ export default async function PrivateToursPage() {
           <CheckList items={["Free custom quote", "Change plans anytime", "Local guide on request"]} iconColor="var(--color-derived-green-dark)" className="gap-4!" />
         </div>
         <Card className="w-full flex-1 p-6 lg:p-8">
-          <form action="/booking" className="flex flex-col gap-4">
+          <BookingLinkForm className="flex flex-col gap-4">
             <input type="hidden" name="service" value="Private tour" />
-            <InputField name="name" label="Full name" placeholder="Your name" autoComplete="name" />
-            <InputField name="email" type="email" label="Email" icon="mail" placeholder="you@email.com" autoComplete="email" />
+            <ContactFields />
             <div className="grid gap-3.5 sm:grid-cols-2">
               <InputField name="dates" label="Travel dates" icon="calendar" placeholder="Select dates" />
               <InputField name="passengers" label="Travellers" icon="person" placeholder="2 adults" />
             </div>
             <InputField name="interests" label="Interests" placeholder="Culture, beaches, wildlife" />
             <Button type="submit" className="w-full">Request my plan</Button>
-          </form>
+          </BookingLinkForm>
         </Card>
       </Section>
 

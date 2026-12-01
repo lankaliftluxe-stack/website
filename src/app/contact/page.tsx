@@ -5,7 +5,7 @@ import Section from "@/components/layout/Section";
 import WhatsAppBand from "@/components/layout/WhatsAppBand";
 import SectionHeading, { ScriptWord } from "@/components/ui/SectionHeading";
 import Card from "@/components/ui/Card";
-import InputField from "@/components/ui/InputField";
+import ContactFields from "@/components/ui/ContactFields";
 import Select from "@/components/ui/Select";
 import TextArea from "@/components/ui/TextArea";
 import Button from "@/components/ui/Button";
@@ -50,9 +50,7 @@ export default function ContactPage() {
           <form action={`mailto:${site.email}`} method="post" encType="text/plain" className="flex flex-col gap-5">
             <h2 className="type-h3">Send us a message</h2>
             <div className="grid gap-4 sm:grid-cols-2">
-              <InputField name="name" label="Full name" placeholder="Your name" autoComplete="name" required />
-              <InputField name="email" type="email" label="Email" placeholder="you@example.com" autoComplete="email" required />
-              <InputField name="phone" type="tel" label="WhatsApp / phone" placeholder="+00 000 000 000" autoComplete="tel" />
+              <ContactFields />
               <Select name="topic" label="Topic" placeholder="Airport transfer" options={["Airport transfer", "Private tour", "Chauffeur", "Other"]} />
             </div>
             <TextArea name="message" label="Message" placeholder="Tell us about your trip, dates and number of guests" required />
