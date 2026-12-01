@@ -29,9 +29,9 @@ export default function PageHero({ image, page, title, accent, text, primary, pr
         </p>
         <h1 className="type-h1 max-w-205">{title} <ScriptWord size="display">{accent}</ScriptWord></h1>
         <p className="type-body-large max-w-160">{text}</p>
-        {primary && <div className="flex flex-col items-start gap-3.5 sm:flex-row">
-          <Button variant="accent" href={primaryHref}>{primary}</Button>
-          {secondary && <ButtonOnDark size="medium" href={secondaryHref} className="h-14 py-0!">{secondary}</ButtonOnDark>}
+        {primary && <div className="grid w-full grid-cols-2 gap-3 *:only:col-span-2 sm:flex sm:w-auto sm:items-start sm:gap-3.5">
+          <Button variant="accent" href={primaryHref} className="px-3! sm:px-6!">{primary}</Button>
+          {secondary && <ButtonOnDark size="medium" href={secondaryHref} className="h-14 px-3! py-0! sm:px-5!">{secondary}</ButtonOnDark>}
         </div>}
       </div>
     </section>

@@ -34,14 +34,14 @@ export default function Hero() {
             <p className="type-body-large max-w-140">
               Private airport transfers and curated tours with professional local drivers. Request a quote in minutes and we reply within a few hours.
             </p>
-            <div className="flex flex-wrap gap-4">
-              <Button variant="accent" href="/booking">Request a Quote</Button>
-              <ButtonOnDark href="/private-tours">Explore Tours</ButtonOnDark>
+            <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:gap-4">
+              <Button variant="accent" href="/booking" className="px-3! sm:px-6!">Request a Quote</Button>
+              <ButtonOnDark href="/private-tours" className="px-3! sm:px-6!">Explore Tours</ButtonOnDark>
             </div>
           </div>
           <QuoteForm className="w-full lg:w-105 lg:shrink-0" />
         </div>
-        <div className="flex flex-wrap justify-center gap-4 border-t border-text-on-brand pt-7 lg:justify-between">
+        <div className="flex flex-col gap-4 border-t px-1 sm:flex-row sm:flex-wrap sm:justify-center sm:px-0 lg:justify-between border-text-on-brand pt-7 lg:justify-between">
           {badges.map((b) => (
             <TrustBadge key={b.label} icon={<Icon name={b.icon} />} label={b.label} description={b.description} />
           ))}

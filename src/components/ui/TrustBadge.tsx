@@ -16,7 +16,7 @@ const caption = { rest: { color: "var(--color-text-secondary)" }, hover: { color
 // Plays even with the OS "reduce motion" setting on (client's choice).
 export default function TrustBadge({ icon, label: title, description }: { icon?: ReactNode; label: string; description?: string }) {
   return (
-    <motion.div initial="rest" whileHover="hover" animate="rest" className="relative isolate inline-flex items-center gap-3 overflow-hidden rounded-[3px] bg-bg-surface px-4 py-3">
+    <motion.div initial="rest" whileHover="hover" animate="rest" className="relative isolate flex w-full items-center sm:inline-flex sm:w-auto gap-3 overflow-hidden rounded-[3px] bg-bg-surface px-4 py-3">
       <motion.span aria-hidden variants={fill} transition={transition} className="absolute inset-0 -z-10 bg-bg-accent" />
       <IconCircle color="turquoise">{icon}</IconCircle>
       <span className="flex flex-col whitespace-nowrap">

@@ -4,18 +4,18 @@ import PageHero from "@/components/layout/PageHero";
 import PageCta from "@/components/layout/PageCta";
 import Section from "@/components/layout/Section";
 import WhatsAppBand from "@/components/layout/WhatsAppBand";
-import StepperStep from "@/components/ui/StepperStep";
 import { ScriptWord } from "@/components/ui/SectionHeading";
 import BookingFormFromQuery, { BookingForm } from "@/components/booking/BookingForm";
+import { getPricing } from "@/sanity/pricing";
+import { getVehicles } from "@/sanity/vehicles";
 
 export const metadata: Metadata = {
   title: "Book Your Ride",
   description: "Tell us the details and get a confirmed quote by email or WhatsApp. No payment needed to request.",
 };
 
-const steps = ["Trip", "Vehicle", "Details", "Confirm"];
-
-export default function BookingPage() {
+export default async function BookingPage() {
+  const [vehicles, pricing] = await Promise.all([getVehicles(), getPricing()]);
   return (
     <main>
       <PageHero
@@ -27,12 +27,9 @@ export default function BookingPage() {
       />
 
       <Section next="accent" frond="left" className="gap-10!">
-        <div className="flex flex-wrap justify-center gap-6">
-          {steps.map((s, i) => <StepperStep key={s} step={i + 1} label={s} active={i === 0} />)}
-        </div>
         {/* the fallback is the same form without query pre-fill, so the first paint has no layout jump */}
-        <Suspense fallback={<BookingForm />}>
-          <BookingFormFromQuery />
+        <Suspense fallback={<BookingForm vehicles={vehicles} pricing={pricing} />}>
+          <BookingFormFromQuery vehicles={vehicles} pricing={pricing} />
         </Suspense>
       </Section>
 

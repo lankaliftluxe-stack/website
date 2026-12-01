@@ -94,7 +94,7 @@ export default async function PrivateToursPage() {
             <ContactFields />
             <div className="grid gap-3.5 sm:grid-cols-2">
               <InputField name="dates" label="Travel dates" icon="calendar" placeholder="Select dates" />
-              <InputField name="passengers" label="Travellers" icon="person" placeholder="2 adults" />
+              <InputField name="passengers" type="number" min={1} inputMode="numeric" label="Travellers" placeholder="2" />
             </div>
             <InputField name="interests" label="Interests" placeholder="Culture, beaches, wildlife" />
             <Button type="submit" className="w-full">Request my plan</Button>
@@ -111,7 +111,7 @@ export default async function PrivateToursPage() {
 
       <Section next="accent" wave="layered" frond="right">
         <SectionHeading eyebrow="Why travel with us" eyebrowClass="text-text-brand" title={<>Travel with <ScriptWord>confidence</ScriptWord></>} />
-        <div className="grid w-full gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid w-full grid-cols-2 gap-x-4 gap-y-8 sm:gap-8 lg:grid-cols-4">
           {reasons.map((r) => <IconFeature key={r.title} {...r} stacked textClass="text-text-secondary" />)}
         </div>
       </Section>

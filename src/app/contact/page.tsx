@@ -6,6 +6,7 @@ import WhatsAppBand from "@/components/layout/WhatsAppBand";
 import SectionHeading, { ScriptWord } from "@/components/ui/SectionHeading";
 import Card from "@/components/ui/Card";
 import ContactFields from "@/components/ui/ContactFields";
+import EnquiryForm from "@/components/ui/EnquiryForm";
 import Select from "@/components/ui/Select";
 import TextArea from "@/components/ui/TextArea";
 import Button from "@/components/ui/Button";
@@ -46,8 +47,7 @@ export default function ContactPage() {
 
       <Section next="brand" frond="left" className="gap-12! lg:flex-row lg:items-start">
         <Card className="w-full flex-1 p-6 lg:p-10">
-          {/* shortcut: no backend yet, so the form opens the visitor's email app; add an API route or form service before launch */}
-          <form action={`mailto:${site.email}`} method="post" encType="text/plain" className="flex flex-col gap-5">
+          <EnquiryForm className="flex flex-col gap-5">
             <h2 className="type-h3">Send us a message</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <ContactFields />
@@ -55,7 +55,7 @@ export default function ContactPage() {
             </div>
             <TextArea name="message" label="Message" placeholder="Tell us about your trip, dates and number of guests" required />
             <Button type="submit" className="self-start">Send message</Button>
-          </form>
+          </EnquiryForm>
         </Card>
         <div className="flex w-full flex-col gap-5 lg:w-110 lg:shrink-0">
           {details.map((d) => <ContactCard key={d.label} {...d} />)}

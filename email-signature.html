@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LankaLiftLuxe email signature</title>
+<style>
+  body { margin: 0; padding: 32px 20px; background: #fafafa; color: #0a2e29; font: 16px/1.5 Arial, Helvetica, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { margin: 0 0 8px; font-size: 22px; color: #0a7c6e; }
+  p, li { color: #4a6b66; }
+  .stage { margin: 24px 0; padding: 28px; background: #fff; border: 1px solid #e8d3b0; border-radius: 3px; overflow-x: auto; }
+  .stage .hello { margin: 0 0 20px; color: #0a2e29; }
+  button { padding: 12px 22px; border: 0; border-radius: 999px; background: #f59e0b; color: #0a2e29; font: bold 15px Arial, sans-serif; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #00b4d8; outline-offset: 2px; }
+  #done { margin-left: 12px; color: #075d52; font-weight: bold; }
+  ol { padding-left: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your email signature</h1>
+  <p>Click any text in the signature to edit it (name, title, phone, website), then press Copy.</p>
+
+  <div class="stage">
+    <p class="hello">Dear guest, thank you for your enquiry. We would be delighted to take you around Sri Lanka.</p>
+
+    <!-- ===== SIGNATURE START (everything between the markers is what gets copied) ===== -->
+    <div id="signature" contenteditable="true" spellcheck="false">
+      <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;width:520px;max-width:100%;font-family:Arial,Helvetica,sans-serif;color:#0a2e29;">
+        <tr>
+          <td style="padding:0 22px 0 0;vertical-align:middle;text-align:center;width:170px;">
+            <div style="font-family:'Trebuchet MS',Arial,sans-serif;font-size:23px;line-height:26px;font-weight:bold;color:#0a7c6e;">LankaLiftLuxe</div>
+            <div style="font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:22px;font-style:italic;color:#c76a00;">Sri Lanka Journeys</div>
+          </td>
+          <td style="padding:2px 0 2px 22px;border-left:3px solid #f59e0b;vertical-align:middle;">
+            <div style="font-size:17px;line-height:22px;font-weight:bold;color:#0a2e29;">Your Name</div>
+            <div style="font-size:13px;line-height:20px;color:#4a6b66;padding-bottom:8px;">Your Title &middot; LankaLiftLuxe</div>
+            <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-size:13px;line-height:21px;">
+              <tr><td style="padding-right:10px;color:#075d52;font-weight:bold;letter-spacing:1px;font-size:11px;">PHONE</td><td><a href="tel:+940000000000" style="color:#0a2e29;text-decoration:none;">+94 00 000 0000</a></td></tr>
+              <tr><td style="padding-right:10px;color:#075d52;font-weight:bold;letter-spacing:1px;font-size:11px;">EMAIL</td><td><a href="mailto:lankaliftluxe@gmail.com" style="color:#0a2e29;text-decoration:none;">lankaliftluxe@gmail.com</a></td></tr>
+              <tr><td style="padding-right:10px;color:#075d52;font-weight:bold;letter-spacing:1px;font-size:11px;">WEB</td><td><a href="https://www.your-website.com" style="color:#0a2e29;text-decoration:none;">www.your-website.com</a></td></tr>
+              <tr><td style="padding-right:10px;color:#075d52;font-weight:bold;letter-spacing:1px;font-size:11px;">OFFICE</td><td style="color:#0a2e29;">Colombo, Sri Lanka</td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding-top:16px;">
+            <table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;">
+              <tr>
+                <td bgcolor="#0a7c6e" style="background-color:#0a7c6e;padding:11px 16px;font-size:12px;line-height:18px;letter-spacing:.5px;color:#fafafa;border-radius:3px 0 0 3px;">Airport transfers &nbsp;&bull;&nbsp; Private tours &nbsp;&bull;&nbsp; Chauffeur &nbsp;&bull;&nbsp; Events</td>
+                <td bgcolor="#f59e0b" align="center" style="background-color:#f59e0b;padding:0;border-radius:0 3px 3px 0;white-space:nowrap;"><a href="https://wa.me/940000000000" style="display:block;padding:11px 18px;font-size:13px;line-height:18px;font-weight:bold;color:#0a2e29;text-decoration:none;">Book your ride &rarr;</a></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <!-- ===== SIGNATURE END ===== -->
+  </div>
+
+  <button type="button" id="copy">Copy signature</button><span id="done" role="status"></span>
+
+  <h2>Add it to Gmail</h2>
+  <ol>
+    <li>Press <b>Copy signature</b>.</li>
+    <li>In Gmail: <b>Settings (gear) &rarr; See all settings &rarr; General</b>, scroll to <b>Signature</b>.</li>
+    <li>Click <b>Create new</b>, name it, click in the box and paste (<b>Ctrl+V</b>).</li>
+    <li>Under <b>Signature defaults</b> choose it for <b>new emails</b> and <b>replies</b>, then <b>Save Changes</b> at the bottom.</li>
+  </ol>
+</main>
+<script>
+  document.getElementById("copy").addEventListener("click", function () {
+    var box = document.getElementById("signature");
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    selection.removeAllRanges();
+    document.getElementById("done").textContent = ok ? "Copied. Paste it into Gmail." : "Could not copy. Select the signature and press Ctrl+C.";
+  });
+</script>
+</body>
+</html>

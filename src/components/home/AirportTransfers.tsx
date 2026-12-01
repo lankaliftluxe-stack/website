@@ -4,6 +4,7 @@ import ServiceCard from "../ui/ServiceCard";
 import RouteTile from "../ui/RouteTile";
 import Button from "../ui/Button";
 import { site } from "@/lib/site";
+import { destination, getRoutes, homeRoutes } from "@/sanity/routes";
 
 const img = (n: number) => `/images/home/airport-transfers/${n}.jpg`;
 const services = [
@@ -11,14 +12,8 @@ const services = [
   { title: "Airport Drop-off", text: "On-time pickup from your hotel or villa, so you reach CMB with time to spare." },
   { title: "Meet & Greet", text: "A personal welcome at arrivals and help with your luggage to the car." },
 ];
-const routes = [
-  { name: "Negombo", price: "from €15" },
-  { name: "Kandy", price: "from €65" },
-  { name: "Galle", price: "from €75" },
-  { name: "Ella", price: "from €130" },
-];
-
-export default function AirportTransfers() {
+export default async function AirportTransfers() {
+  const routes = homeRoutes(await getRoutes({ width: 740, height: 400 }));
   return (
     <Section tone="brand" sprigs next="page" wave="swell" frond="left">
       <SectionHeading
@@ -37,7 +32,7 @@ export default function AirportTransfers() {
           </div>
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
-          {routes.map((r, i) => <RouteTile key={r.name} {...r} image={img(i + 4)} />)}
+          {routes.map((r) => <RouteTile key={r.title} name={destination(r.title)} price={r.price} image={r.image} />)}
         </div>
       </div>
     </Section>

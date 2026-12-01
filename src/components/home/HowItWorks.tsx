@@ -6,6 +6,7 @@ import Icon from "../ui/Icon";
 import IconCircle from "../ui/IconCircle";
 import PlayOnView from "../ui/PlayOnView";
 import { flightRoute } from "./flight-route";
+import { destination, getRoutes } from "@/sanity/routes";
 
 // Hidden until the map scrolls into view (see PlayOnView), then fade up / pop in. Delays match when the plane
 // reaches each stop: 17% (1s), 50% (3s) and 83% (5s) of the 6s flight. Hiding is instant; delays apply only on play.
@@ -37,7 +38,10 @@ function Stop({ n, className }: { n: string; className: string }) {
   );
 }
 
-export default function HowItWorks() {
+export default async function HowItWorks() {
+  // the example quote uses the real CMB → Kandy price
+  const kandy = (await getRoutes({ width: 640, height: 300 })).find((r) => destination(r.title) === "Kandy");
+  const price = kandy?.price.replace(/^from\s*/i, "") ?? "€65";
   return (
     <Section tone="accent" sprigs next="brand" frond="right" className="gap-14">
       <SectionHeading
@@ -97,7 +101,7 @@ export default function HowItWorks() {
             </div>
           </div>
           <p className="max-w-62.5 rounded-xl bg-neutral-white px-3.5 py-2.5 type-body-small text-text-primary">Hi! 2 adults landing at CMB on 20 Dec, 14:20. Going to Kandy.</p>
-          <p className="max-w-62.5 rounded-xl bg-bg-brand px-3.5 py-2.5 type-body-small">Ayubowan! Fixed price €65 in a comfort sedan, driver included. Shall I book it?</p>
+          <p className="max-w-62.5 rounded-xl bg-bg-brand px-3.5 py-2.5 type-body-small">Ayubowan! Fixed price {price} in a comfort sedan, driver included. Shall I book it?</p>
         </div>
 
         {/* Booking ticket with "paid" stamp */}
@@ -109,7 +113,7 @@ export default function HowItWorks() {
           </div>
           <div className="flex flex-col items-center justify-center gap-1 bg-bg-brand px-5 py-6 text-neutral-white">
             <span className="type-overline">Fixed</span>
-            <span className="type-h3">€65</span>
+            <span className="type-h3">{price}</span>
           </div>
         </div>
         <span className={`absolute left-[16.4%] top-80 -rotate-10 rounded-[3px] border-2 border-border-brand px-3 py-1.5 type-overline text-text-brand ${pop} group-data-[state=play]/play:delay-3900`}>Paid in full</span>

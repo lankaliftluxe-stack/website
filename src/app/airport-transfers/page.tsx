@@ -14,8 +14,7 @@ import RouteCard from "@/components/ui/RouteCard";
 import RideCard from "@/components/ui/RideCard";
 import IconFeature from "@/components/ui/IconFeature";
 import FaqItem from "@/components/ui/FaqItem";
-import { getCards } from "@/sanity/getCards";
-import { airportRoutes } from "@/sanity/fallback";
+import { getRoutes } from "@/sanity/routes";
 
 export const metadata: Metadata = {
   title: "Airport Transfers",
@@ -57,7 +56,7 @@ const faqs = [
 ];
 
 export default async function AirportTransfersPage() {
-  const routes = await getCards("airportRoute", airportRoutes, { width: 640, height: 300 });
+  const routes = await getRoutes({ width: 640, height: 300 });
   return (
     <main>
       <PageHero
@@ -92,7 +91,7 @@ export default async function AirportTransfersPage() {
             <div className="grid gap-3.5 sm:grid-cols-2">
               <InputField name="date" label="Date" icon="calendar" placeholder="Select date" />
               <InputField name="time" label="Time" icon="clock" placeholder="Select time" />
-              <InputField name="passengers" label="Passengers" icon="person" placeholder="2 adults" />
+              <InputField name="passengers" type="number" min={1} inputMode="numeric" label="Passengers" placeholder="2" />
               <InputField name="flight" label="Flight number" icon="airplane" placeholder="e.g. UL 504" />
             </div>
             <Button type="submit" className="w-full">Get my price</Button>

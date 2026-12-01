@@ -23,13 +23,14 @@ export const review = defineType({
 
 export const airportRoute = defineType({
   name: 'airportRoute',
-  title: 'Popular route (Airport Transfers page)',
+  title: 'Route price (Home, Airport Transfers)',
   type: 'document',
   fields: [
     required('title', 'Route', 'e.g. CMB → Kandy'),
     photo,
     required('meta', 'Time and distance', 'e.g. 3 hrs · 115 km'),
     required('price', 'Price', 'e.g. From €60'),
+    defineField({name: 'showOnHome', title: 'Show on home page (first 4 ticked)', type: 'boolean'}),
     order,
   ],
   orderings,

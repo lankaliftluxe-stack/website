@@ -9,6 +9,7 @@ import TourCard from "@/components/ui/TourCard";
 import SpecList from "@/components/ui/SpecList";
 import FeaturePill from "@/components/ui/FeaturePill";
 import CheckList from "@/components/ui/CheckList";
+import { getVehicles } from "@/sanity/vehicles";
 
 export const metadata: Metadata = {
   title: "Our Fleet",
@@ -16,15 +17,6 @@ export const metadata: Metadata = {
 };
 
 const filters = ["All", "Cars", "Vans", "Buses", "SUV"];
-// shortcut: prices are the design's placeholders until the client confirms rates.
-const vehicles = [
-  { name: "Economy Sedan", bestFor: "Best for couples", guests: 3, bags: 2, type: "Cars" },
-  { name: "Executive Sedan", bestFor: "Business travel", guests: 3, bags: 2, type: "Cars" },
-  { name: "Luxury Van", bestFor: "Families and groups", guests: 6, bags: 5, type: "Vans" },
-  { name: "Premium Van", bestFor: "VIP transfers", guests: 7, bags: 6, type: "Vans" },
-  { name: "Mini Coach", bestFor: "Large groups", guests: 14, bags: 12, type: "Buses" },
-  { name: "SUV Adventure", bestFor: "Off-road trips", guests: 4, bags: 4, type: "SUV" },
-];
 const features = [
   { icon: "snowflake", label: "Air conditioning" },
   { icon: "wifi", label: "Free Wi-Fi" },
@@ -34,7 +26,8 @@ const features = [
   { icon: "clock", label: "Free waiting time" },
 ];
 
-export default function FleetPage() {
+export default async function FleetPage() {
+  const vehicles = await getVehicles();
   return (
     <main>
       <PageHero
@@ -52,11 +45,11 @@ export default function FleetPage() {
         <FilterGrid
           filters={filters}
           className="grid w-full gap-6 md:grid-cols-2 lg:grid-cols-3"
-          items={vehicles.map((v, i) => ({
+          items={vehicles.map((v) => ({
             key: v.name,
-            tags: [v.type],
+            tags: [v.category],
             node: (
-              <TourCard image={`/images/fleet/grid/${i + 1}.png`} imageClass="h-55" duration={v.bestFor} title={v.name} price="€000 / day" cta="Get quote">
+              <TourCard image={v.image} imageClass="h-55" duration={v.bestFor} title={v.name} price={`${v.price} / day`} cta="Get quote">
                 <SpecList items={[{ icon: "person", label: `${v.guests} guests` }, { icon: "bag", label: `${v.bags} bags` }, { icon: "snowflake", label: "A/C" }]} />
               </TourCard>
             ),
@@ -80,7 +73,7 @@ export default function FleetPage() {
                   <td className="px-6 py-4">{v.guests}</td>
                   <td className="px-6 py-4">{v.bags}</td>
                   <td className="px-6 py-4">{v.bestFor}</td>
-                  <td className="px-6 py-4">€000</td>
+                  <td className="px-6 py-4">{v.price}</td>
                 </tr>
               ))}
             </tbody>
