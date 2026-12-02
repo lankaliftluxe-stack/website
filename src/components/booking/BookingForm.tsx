@@ -111,7 +111,7 @@ export function BookingForm({ vehicles, pricing, initial = {} }: Props & { initi
                   role="radio"
                   aria-checked={v.name === vehicle}
                   onClick={() => setVehicle(v.name)}
-                  className={`overflow-clip rounded-[3px] bg-bg-surface text-left transition-colors ${v.name === vehicle ? "border-3 border-action-primary" : "border border-neutral-mist hover:border-action-primary"}`}
+                  className={`overflow-clip rounded-xl bg-bg-surface text-left transition-colors ${v.name === vehicle ? "border-3 border-action-primary" : "border border-border-default hover:border-action-primary"}`}
                 >
                   <span className="relative block h-27.5 w-full">
                     <Image src={v.image} alt="" fill sizes="220px" className="object-cover" />
