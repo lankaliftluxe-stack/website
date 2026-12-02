@@ -2,9 +2,7 @@
 import { enquiryHtml, enquiryText, field, isValidEnquiry } from "@/lib/enquiry";
 
 const to = "lankaliftluxe@gmail.com";
-// shortcut: Resend's test sender only delivers to the Resend account's own address; use a sender on the site's
-// domain once that domain is verified in Resend.
-const from = "LankaLiftLuxe <onboarding@resend.dev>";
+const from = "LankaLiftLuxe <enquiries@lankaliftluxe.com>"; // lankaliftluxe.com is verified in Resend
 
 // Emails a form's details to the business. Returns false when the email was not accepted.
 // shortcut: no rate limit, so bots could use up the Resend quota; add one (or a captcha) if spam arrives.
