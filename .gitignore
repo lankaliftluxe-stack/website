@@ -50,3 +50,4 @@ next-env.d.ts
 
 # local Claude worktrees (not part of the site)
 .claude/worktrees/
+dist/
