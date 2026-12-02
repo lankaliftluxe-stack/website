@@ -59,7 +59,7 @@ export default async function FleetPage() {
 
       <Section tone="brand" next="accent" wave="layered" frond="right">
         <SectionHeading tone="brand" eyebrow="At a glance" title={<>Compare <ScriptWord>vehicles</ScriptWord></>} />
-        <div className="w-full overflow-x-auto rounded-[3px] border border-neutral-mist bg-bg-surface">
+        <div className="w-full overflow-x-auto rounded-xl border border-border-default bg-bg-surface">
           <table className="w-full min-w-160 table-fixed text-left type-body text-text-primary">
             <thead className="bg-action-accent type-body-bold text-derived-green-dark">
               <tr>
@@ -68,7 +68,7 @@ export default async function FleetPage() {
             </thead>
             <tbody>
               {vehicles.map((v) => (
-                <tr key={v.name} className="border-t border-neutral-mist">
+                <tr key={v.name} className="border-t border-border-default">
                   <th scope="row" className="px-6 py-4 type-body-bold">{v.name}</th>
                   <td className="px-6 py-4">{v.guests}</td>
                   <td className="px-6 py-4">{v.bags}</td>
